@@ -2,6 +2,14 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#050608">
+<meta name="apple-mobile-web-app-title" content="RZG">
+<meta name="mobile-web-app-capable" content="yes">
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RZG · Räume, Zeiten, Gesellschaften</title>
 <meta name="description" content="Interaktive Lernseiten zu Geografie und Geschichte.">
@@ -16,6 +24,10 @@ h1{font-size:clamp(3.4rem,14vw,7rem);letter-spacing:.04em}
 h2{font-size:1.9rem;margin:46px 0 14px;padding-bottom:8px;border-bottom:1px solid rgba(210,165,90,.45)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
 [hidden]{display:none!important}
+.brand{display:flex;align-items:center;gap:18px}
+.brand img{width:clamp(64px,17vw,108px);height:auto}
+#install{margin-top:16px;background:none;border:1px solid rgba(210,165,90,.6);color:#d2a55a;font:600 .9rem "Instrument Sans",Helvetica,Arial,sans-serif;padding:11px 16px;cursor:pointer}
+#howto{color:#b9ae99;font-size:.92rem;margin:10px 0 0}
 .card{display:block;background:#111d27;border:1px solid rgba(239,229,208,.16);color:inherit;text-decoration:none;padding-bottom:14px;transition:transform .2s,border-color .2s}
 .card:hover,.card:focus-visible{border-color:#d2a55a;transform:translateY(-3px);outline:none}
 .card svg{display:block;width:100%;height:auto}
@@ -28,8 +40,10 @@ footer{margin-top:56px;color:#b9ae99;font-size:.8rem}
 </head>
 <body>
 <main>
-<h1>RZG</h1>
+<div class="brand"><img src="icons/icon.svg" alt="" width="200" height="200"><h1>RZG</h1></div>
 <p class="sub">Räume, Zeiten, Gesellschaften · Entdecken, ausprobieren, verstehen</p>
+<button id="install" type="button">Als App installieren</button>
+<p id="howto" hidden></p>
 <p id="none" hidden>Zurzeit ist nichts freigeschaltet.</p>
 <h2>Geografie</h2>
 <div class="grid">
@@ -55,6 +69,21 @@ RZG.watch(v=>{
   document.getElementById('none').hidden=Object.values(show).some(Boolean);
   if(location.hash==='#vorschau')document.querySelectorAll('.card').forEach(c=>{if(!c.href.endsWith('#vorschau'))c.href+='#vorschau'});
 });
+</script>
+<script>
+(()=>{
+  const btn=document.getElementById('install'),how=document.getElementById('howto');
+  if(matchMedia('(display-mode: standalone)').matches||navigator.standalone){btn.hidden=true;return;}
+  let prompt=null;
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt=e;});
+  addEventListener('appinstalled',()=>{btn.hidden=true;how.hidden=true;});
+  btn.onclick=async()=>{
+    if(prompt){prompt.prompt();await prompt.userChoice;prompt=null;return;}
+    const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    how.textContent=ios?'iPad und iPhone: In Safari auf «Teilen» tippen, dann «Zum Home-Bildschirm».':'Im Browsermenü «App installieren» oder «Zum Startbildschirm hinzufügen» wählen.';
+    how.hidden=false;
+  };
+})();
 </script>
 </body>
 </html>

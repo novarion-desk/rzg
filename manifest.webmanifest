@@ -1,0 +1,29 @@
+{
+ "id": "/rzg/",
+ "name": "RZG – Räume, Zeiten, Gesellschaften",
+ "short_name": "RZG",
+ "lang": "de-CH",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#050608",
+ "theme_color": "#050608",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
