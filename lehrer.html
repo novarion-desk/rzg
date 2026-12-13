@@ -13,31 +13,29 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>RZG · Lehrpersonen</title>
+<link rel="stylesheet" href="stil.css">
 <style>
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-body{margin:0;background:#050608;color:#efe5d0;font:16px/1.55 "Instrument Sans",Helvetica,Arial,sans-serif}
 main{max-width:620px;margin:0 auto;padding:28px 18px 70px}
-h1,h2{font-family:"Libre Caslon Text",Palatino,Georgia,serif;font-weight:400;line-height:1.2;margin:0}
+h1,h2{font-weight:700;line-height:1.2;margin:0}
 h1{font-size:2.2rem;margin:18px 0 6px}
-h2{font-size:1.4rem;margin:30px 0 8px;padding-bottom:6px;border-bottom:1px solid rgba(210,165,90,.45)}
-a{color:#d2a55a}
-.dim{color:#b9ae99;font-size:.92rem}
+h2{font-size:1.4rem;margin:30px 0 8px;padding-bottom:6px;border-bottom:1px solid rgba(217,167,82,.45)}
+a{color:#d9a752}
+.dim{color:#a9b6bd;font-size:.92rem}
 label.f{display:block;margin:12px 0 4px;font-size:.9rem}
-input[type=email],input[type=password]{width:100%;padding:12px;background:#111d27;color:#efe5d0;border:1px solid rgba(239,229,208,.3);font:inherit}
-button{font:inherit;color:#efe5d0;background:transparent;border:1px solid #d2a55a;padding:10px 16px;cursor:pointer;min-height:44px}
-button.main{background:#d2a55a;color:#050608;font-weight:600}
-button.link{border:0;color:#d2a55a;padding:8px 0}
+input[type=email],input[type=password]{width:100%;padding:12px;background:#132230;color:#f2e8d2;border:1px solid rgba(239,229,208,.3);font:inherit}
+button{font:inherit;color:#f2e8d2;background:transparent;border:1px solid #d9a752;border-radius:12px;padding:10px 16px;cursor:pointer;min-height:44px}
+button.main{background:#d9a752;color:#050608;font-weight:600}
+button.link{border:0;color:#d9a752;padding:8px 0}
 .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid rgba(239,229,208,.12)}
-.sw{flex:none;width:92px;min-height:40px;padding:6px;border-color:rgba(239,229,208,.3);color:#b9ae99}
-.sw[aria-checked=true]{background:#d2a55a;border-color:#d2a55a;color:#050608;font-weight:600}
-.msg{margin:12px 0;min-height:1.5em;color:#d2a55a}
-pre{background:#111d27;border:1px solid rgba(239,229,208,.2);padding:12px;overflow:auto;font-size:.82rem}
+.sw{flex:none;width:92px;min-height:40px;padding:6px;border-color:rgba(239,229,208,.3);color:#a9b6bd}
+.sw[aria-checked=true]{background:#d9a752;border-color:#d9a752;color:#050608;font-weight:600}
+.msg{margin:12px 0;min-height:1.5em;color:#d9a752}
+pre{background:#132230;border:1px solid rgba(239,229,208,.2);padding:12px;overflow:auto;font-size:.82rem}
 </style>
 </head>
 <body>
+<nav class="bar" aria-label="Bereiche"><div><a data-v="start" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Dashboard</a><a data-v="geografie" href="./#geografie"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Geografie</a><a data-v="geschichte" href="./#geschichte"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M8 3c0 5 4 6 4 9s-4 4-4 9M16 3c0 5-4 6-4 9s4 4 4 9"/></svg>Geschichte</a><a data-v="lehrer" href="lehrer.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Lehrpersonen</a></div></nav>
 <main>
-<a href="./">← RZG</a>
 <h1>Lehrpersonen</h1>
 
 <form id="login" hidden>
@@ -60,7 +58,7 @@ pre{background:#111d27;border:1px solid rgba(239,229,208,.2);padding:12px;overfl
     <button type="button" id="copy">Regel kopieren</button>
     <p class="dim">Der Block enthält die Kennung des Kontos, mit dem du gerade angemeldet bist. Nur dieses Konto darf danach umschalten.</p>
   </section>
-  <p><a href="./#vorschau">Vorschau: alle Themen ansehen</a> <span class="dim">(nur auf diesem Gerät, solange du angemeldet bist)</span></p>
+  <p><a href="./?vorschau">Vorschau: alle Themen ansehen</a> <span class="dim">(nur auf diesem Gerät, solange du angemeldet bist)</span></p>
   <p><button type="button" id="logout">Abmelden</button> <span class="dim">gilt für alle deine Apps auf diesem Gerät</span></p>
 </section>
 <p class="msg" id="msg" role="alert"></p>

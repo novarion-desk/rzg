@@ -24,7 +24,7 @@ window.RZG = (() => {
     get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set(k, v) { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }
   };
-  const preview = () => location.hash === '#vorschau' && store.get('rzgTeacher') === '1';
+  const preview = () => new URLSearchParams(location.search).has('vorschau') && store.get('rzgTeacher') === '1';
 
   async function load() {
     if (preview()) return Object.fromEntries(TOPICS.map(t => [t[0], true]));
@@ -58,5 +58,5 @@ window.RZG = (() => {
       if (!open) g.querySelector('p').textContent = 'Dieses Thema ist noch nicht freigeschaltet.';
     });
   }
-  return { CONFIG, TOPICS, defaults, store, load, watch, gate };
+  return { CONFIG, TOPICS, defaults, store, preview, load, watch, gate };
 })();
