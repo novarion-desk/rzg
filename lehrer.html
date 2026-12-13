@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>RZG · Lehrpersonen</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#050608;color:#efe5d0;font:16px/1.55 "Instrument Sans",Helvetica,Arial,sans-serif}
+main{max-width:620px;margin:0 auto;padding:28px 18px 70px}
+h1,h2{font-family:"Libre Caslon Text",Palatino,Georgia,serif;font-weight:400;line-height:1.2;margin:0}
+h1{font-size:2.2rem;margin:18px 0 6px}
+h2{font-size:1.4rem;margin:30px 0 8px;padding-bottom:6px;border-bottom:1px solid rgba(210,165,90,.45)}
+a{color:#d2a55a}
+.dim{color:#b9ae99;font-size:.92rem}
+label.f{display:block;margin:12px 0 4px;font-size:.9rem}
+input[type=email],input[type=password]{width:100%;padding:12px;background:#111d27;color:#efe5d0;border:1px solid rgba(239,229,208,.3);font:inherit}
+button{font:inherit;color:#efe5d0;background:transparent;border:1px solid #d2a55a;padding:10px 16px;cursor:pointer;min-height:44px}
+button.main{background:#d2a55a;color:#050608;font-weight:600}
+button.link{border:0;color:#d2a55a;padding:8px 0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid rgba(239,229,208,.12)}
+.sw{flex:none;width:92px;min-height:40px;padding:6px;border-color:rgba(239,229,208,.3);color:#b9ae99}
+.sw[aria-checked=true]{background:#d2a55a;border-color:#d2a55a;color:#050608;font-weight:600}
+.msg{margin:12px 0;min-height:1.5em;color:#d2a55a}
+pre{background:#111d27;border:1px solid rgba(239,229,208,.2);padding:12px;overflow:auto;font-size:.82rem}
+</style>
+</head>
+<body>
+<main>
+<a href="./">← RZG</a>
+<h1>Lehrpersonen</h1>
+
+<form id="login" hidden>
+  <p class="dim">Dasselbe Login wie in deinen anderen Apps.</p>
+  <label class="f" for="mail">E-Mail</label><input id="mail" type="email" autocomplete="username" required>
+  <label class="f" for="pw">Passwort</label><input id="pw" type="password" autocomplete="current-password" required>
+  <p><label><input id="keep" type="checkbox" checked> Angemeldet bleiben</label></p>
+  <button class="main" type="submit">Anmelden</button>
+  <p><button class="link" type="button" id="reset">Passwort vergessen?</button></p>
+</form>
+
+<section id="panel" hidden>
+  <p class="dim">Ein Klick schaltet ein Thema für alle ein oder aus. Offene Schülerseiten übernehmen das innert etwa 30 Sekunden.</p>
+  <div id="list"></div>
+  <p class="msg" id="state" role="status"></p>
+  <section id="setup" hidden>
+    <h2>Einmalig einrichten</h2>
+    <p class="dim">Speichern ist noch nicht erlaubt. Firebase-Konsole → Firestore → Regeln: die bisherigen Regeln zuerst kopieren und als Sicherung ablegen. Dann diesen Block innerhalb von <code>match /databases/{database}/documents {</code> zusätzlich einfügen und auf «Veröffentlichen» klicken.</p>
+    <pre id="rule"></pre>
+    <button type="button" id="copy">Regel kopieren</button>
+    <p class="dim">Der Block enthält die Kennung des Kontos, mit dem du gerade angemeldet bist. Nur dieses Konto darf danach umschalten.</p>
+  </section>
+  <p><a href="./#vorschau">Vorschau: alle Themen ansehen</a> <span class="dim">(nur auf diesem Gerät, solange du angemeldet bist)</span></p>
+  <p><button type="button" id="logout">Abmelden</button> <span class="dim">gilt für alle deine Apps auf diesem Gerät</span></p>
+</section>
+<p class="msg" id="msg" role="alert"></p>
+</main>
+<script src="vendor/firebase-app-compat.js"></script>
+<script src="vendor/firebase-auth-compat.js"></script>
+<script src="vendor/firebase-firestore-compat.js"></script>
+<script src="rzg.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+firebase.initializeApp(RZG.CONFIG);
+const auth = firebase.auth(), ref = firebase.firestore().collection('rzgConfig').doc('visibility');
+let vis = RZG.defaults();
+
+function render() {
+  const list = $('list'); list.textContent = '';
+  let group = '';
+  for (const [id, name, fach] of RZG.TOPICS) {
+    if (fach !== group) { group = fach; const h = document.createElement('h2'); h.textContent = fach; list.append(h); }
+    const row = document.createElement('div'); row.className = 'row';
+    const n = document.createElement('span'); n.textContent = name;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'sw'; b.id = 'sw-' + id;
+    b.setAttribute('role', 'switch'); b.setAttribute('aria-checked', vis[id]); b.setAttribute('aria-label', name);
+    b.textContent = vis[id] ? 'Sichtbar' : 'Aus';
+    b.onclick = () => toggle(id);
+    row.append(n, b); list.append(row);
+  }
+}
+async function toggle(id) {
+  vis[id] = !vis[id]; render(); $('state').textContent = 'Speichern …';
+  try {
+    await ref.set(vis);
+    $('state').textContent = 'Gespeichert.'; $('setup').hidden = true;
+  } catch (e) {
+    vis[id] = !vis[id]; render();
+    if (e.code === 'permission-denied') { $('state').textContent = 'Nicht gespeichert: Berechtigung fehlt.'; $('setup').hidden = false; }
+    else $('state').textContent = 'Nicht gespeichert. Bitte Verbindung prüfen.';
+  }
+}
+auth.onAuthStateChanged(async user => {
+  const ok = !!user && !user.isAnonymous;
+  RZG.store.set('rzgTeacher', ok ? '1' : null);
+  $('login').hidden = ok; $('panel').hidden = !ok; $('msg').textContent = '';
+  if (!ok) return;
+  $('rule').textContent = `match /rzgConfig/{docId} {\n  allow get: if true;\n  allow write: if request.auth != null\n    && request.auth.uid == '${user.uid}';\n}`;
+  try {
+    const s = await ref.get();
+    vis = Object.assign(RZG.defaults(), s.exists ? s.data() : {});
+    $('state').textContent = '';
+  } catch (e) {
+    vis = RZG.defaults();
+    if (e.code === 'permission-denied') $('setup').hidden = false;
+    $('state').textContent = 'Gespeicherter Stand konnte nicht gelesen werden.';
+  }
+  render();
+});
+$('login').onsubmit = async e => {
+  e.preventDefault(); $('msg').textContent = '';
+  try {
+    await auth.setPersistence($('keep').checked ? firebase.auth.Auth.Persistence.LOCAL : firebase.auth.Auth.Persistence.SESSION);
+    await auth.signInWithEmailAndPassword($('mail').value.trim(), $('pw').value);
+    $('pw').value = '';
+  } catch (err) { $('msg').textContent = 'Anmeldung fehlgeschlagen: Bitte E-Mail und Passwort prüfen.'; }
+};
+$('reset').onclick = async () => {
+  const m = $('mail').value.trim();
+  if (!m) { $('msg').textContent = 'Bitte zuerst die E-Mail-Adresse eingeben.'; return; }
+  try { await auth.sendPasswordResetEmail(m); $('msg').textContent = 'Falls ein Konto existiert, wurde eine E-Mail verschickt.'; }
+  catch (e) { $('msg').textContent = 'E-Mail konnte nicht verschickt werden.'; }
+};
+$('logout').onclick = () => auth.signOut();
+$('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText($('rule').textContent); $('copy').textContent = 'Kopiert'; } catch (e) {}
+};
+</script>
+</body>
+</html>

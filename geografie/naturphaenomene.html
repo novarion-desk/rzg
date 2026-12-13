@@ -45,6 +45,8 @@ a{color:var(--brass)}
 </style>
 </head>
 <body>
+<div id="rzgGate" style="position:fixed;inset:0;z-index:100;background:#050608;color:#efe5d0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;font:16px Helvetica,Arial,sans-serif"><p style="margin:0">Einen Moment …</p><a href="../" style="color:#d2a55a">← Zur Übersicht</a></div>
+<script src="../rzg.js"></script><script>RZG.gate(v=>['storm','tsunami','vulkan','beben','flut','mur','stein'].some(k=>v[k]))</script>
 <div style="padding:8px 8px 0;text-align:center"><a href="../" aria-label="Zur Übersicht RZG" style="display:inline-block;font:600 12px/1 Helvetica,Arial,sans-serif;letter-spacing:.14em;color:#d2a55a;background:rgba(5,6,8,.82);border:1px solid rgba(210,165,90,.5);padding:8px 12px;text-decoration:none">← RZG</a></div>
 <main>
 <div id="top">
@@ -834,12 +836,20 @@ function draw(){
  if(M){const d=O.d*(1+(narrow-1)*.7),c=O.t;cam.position.set(c.x+d*Math.cos(O.pitch)*Math.sin(O.yaw),c.y+d*Math.sin(O.pitch),c.z+d*Math.cos(O.pitch)*Math.cos(O.yaw));cam.lookAt(c);cam.updateMatrixWorld();M.labels();renderer.render(M.sc,cam);}
  else{if(gTarget){const d=Math.atan2(Math.sin(gTarget[0]-gy),Math.cos(gTarget[0]-gy));gy+=d*.09;gx+=(gTarget[1]-gx)*.09;}
    ball.rotation.set(gx,gy,0);cam.position.set(0,0,11*narrow);cam.lookAt(0,0,0);cam.updateMatrixWorld();globe.updateMatrixWorld(true);
-   marks.forEach((m,i)=>{const p=m.m.getWorldPosition(V(0,0,0));project(p,m.t,p.z>1.2&&(i===sel||p.z>2.2));});renderer.render(globe,cam);}
+   marks.forEach((m,i)=>{const p=m.m.getWorldPosition(V(0,0,0));project(p,m.t,!m.off&&p.z>1.2&&(i===sel||p.z>2.2));});renderer.render(globe,cam);}
 }
 let last=0,paused=false,visible=true;
 new IntersectionObserver(e=>visible=e[0].isIntersecting).observe(stage);
 function frame(ms){const dt=Math.min(.05,ms/1000-last);last=ms/1000;if(!paused&&visible){tick(dt);draw();}requestAnimationFrame(frame);}
 requestAnimationFrame(frame);
+</script>
+<script>
+RZG.watch(v=>{
+  const keys={Storm:'storm',Tsunami:'tsunami',Vulkan:'vulkan',Beben:'beben',Flut:'flut',Mur:'mur',Stein:'stein'};
+  PH.forEach((p,i)=>{const on=v[keys[p[3]]];$('#menu').children[i].hidden=!on;marks[i].m.visible=on;marks[i].off=!on;});
+  if(M&&Object.keys(keys).some(n=>cache[n]===M&&!v[keys[n]]))$('#back').click();
+  if(marks[sel].off){const i=marks.findIndex(m=>!m.off);if(i>=0)face(i);}
+});
 </script>
 </body>
 </html>
