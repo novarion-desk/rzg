@@ -15,6 +15,7 @@ window.RZG = (() => {
     ['flut', 'Hochwasser', 'Geografie', true],
     ['mur', 'Murgang', 'Geografie', true],
     ['stein', 'Steinschlag', 'Geografie', true],
+    ['platten', 'Plattengrenzen', 'Geografie', true],
     ['zeitstrahl', 'Zeitstrahl 1760 bis 1914', 'Geschichte', false],
     ['film', 'Film: Weg in den Ersten Weltkrieg', 'Geschichte', false]
   ];

@@ -60,6 +60,7 @@ footer{margin-top:44px;color:#7f8f98;font-size:.8rem;text-align:center}
 <h2>Geografie</h2>
 <div class="path">
 <a class="s" data-k="natur" href="geografie/naturphaenomene.html"><span class="o"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M55.0,50.0 L57.5,53.3 L57.6,58.5 L54.5,63.9 L48.1,67.7 L39.4,68.1 L30.3,64.1 L23.2,55.5 L20.1,43.4 L22.9,29.9 L31.9,17.8" fill="none" stroke="#d9a752" stroke-width="5.5" stroke-linecap="round"/><path d="M47.5,54.3 L43.4,54.8 L38.9,52.4 L35.7,47.0 L35.6,39.5 L39.5,31.8 L47.5,25.9 L58.6,24.0 L70.6,27.4 L81.0,36.4 L87.0,50.3" fill="none" stroke="#d9a752" stroke-width="5.5" stroke-linecap="round"/><path d="M47.5,45.7 L49.2,41.8 L53.6,39.2 L59.8,39.2 L66.3,42.9 L71.0,50.1 L72.0,60.0 L68.1,70.5 L59.2,79.2 L46.1,83.6 L31.1,81.8" fill="none" stroke="#d9a752" stroke-width="5.5" stroke-linecap="round"/></svg></span><span><b>Naturphänomene</b><em></em></span></a>
+<a class="s" data-k="platten" href="geografie/plattengrenzen.html"><span class="o"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M12 38 44 30 50 52 40 74 14 68Z" fill="#d9a752"/><path d="M58 30 88 38 86 68 56 76 66 52Z" fill="#f2e8d2"/><path d="M47 16 56 40 47 56 54 86" fill="none" stroke="#ff6a3d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg></span><span><b>Plattengrenzen</b><em>Wenn Platten sich bewegen</em></span></a>
 </div>
 <p class="soon" hidden>Kommt bald.</p>
 </section>
@@ -90,12 +91,12 @@ footer{margin-top:44px;color:#7f8f98;font-size:.8rem;text-align:center}
     all('.bar a').forEach(a=>{if(a.dataset.v!=='lehrer')a.href=a.getAttribute('href').replace('./','./?vorschau')});
   }
   function show(v){
-    const names=RZG.TOPICS.filter(t=>t[2]==='Geografie'&&v[t[0]]).map(t=>t[1]);
-    const on={natur:names.length>0,zeitstrahl:v.zeitstrahl,film:v.film};
+    const names=RZG.TOPICS.filter(t=>t[2]==='Geografie'&&t[0]!=='platten'&&v[t[0]]).map(t=>t[1]);
+    const on={platten:v.platten,natur:names.length>0,zeitstrahl:v.zeitstrahl,film:v.film};
     all('.s').forEach(a=>a.hidden=!on[a.dataset.k]);
     $('[data-k=natur] em').textContent=names.join(', ');
     all('.path').forEach(p=>{const n=[...p.children].filter(c=>!c.hidden).length;p.classList.toggle('line',n>1);p.nextElementSibling.hidden=n>0;});
-    const g=(on.natur?1:0),h=(v.zeitstrahl?1:0)+(v.film?1:0),txt=n=>n?(n===1?'1 Thema':n+' Themen'):'Kommt bald';
+    const g=(on.natur?1:0)+(on.platten?1:0),h=(v.zeitstrahl?1:0)+(v.film?1:0),txt=n=>n?(n===1?'1 Thema':n+' Themen'):'Kommt bald';
     $('#n-geo').textContent=txt(g);$('#n-ges').textContent=txt(h);
   }
   let start=RZG.defaults();

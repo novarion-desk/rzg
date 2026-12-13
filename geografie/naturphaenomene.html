@@ -62,7 +62,7 @@ a{color:var(--brass)}
   <div><p class="kicker" id="kick">Geografie · Naturphänomene</p><h1 id="head">Wenn die Natur losbricht</h1></div>
   <button type="button" id="back" hidden>Zurück zum Globus</button>
 </div>
-<div id="stage"><div id="tags"></div><div id="hint">Ziehen zum Drehen</div></div>
+<div id="stage"><div id="tags"></div><div id="hint">Ziehen zum Drehen · Punkt antippen zum Öffnen</div></div>
 
 <section id="home"><div id="menu"></div></section>
 
@@ -835,6 +835,22 @@ cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId
 cv.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];drag=[e.clientX,e.clientY];
  if(M){O.yaw-=dx*.008;O.pitch=clamp(O.pitch+dy*.006,.08,1.52);}else{gy+=dx*.007;gx=clamp(gx+dy*.005,-1.2,1.2);}};
 cv.onpointerup=cv.onpointercancel=()=>drag=null;
+/* Tippen auf die Weltkugel öffnet das Phänomen */
+const tapTargets=()=>marks.map((m,i)=>[m,PH[i][3]]);
+const tapLine=(x,y)=>null;
+const toScreen=w=>{const q=w.clone().project(cam);return [(q.x+1)/2*cv.clientWidth,(1-q.y)/2*cv.clientHeight];};
+function hit(e){const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null,d=32;
+ for(const [m,name] of tapTargets()){if(!name||m.off||!m.m.visible)continue;const w=m.m.getWorldPosition(V(0,0,0));if(w.z<=1.2)continue;
+  if(!m.t.hidden){const b=m.t.getBoundingClientRect();if(e.clientX>=b.left&&e.clientX<=b.right&&e.clientY>=b.top&&e.clientY<=b.bottom)return name;}
+  const [a,c]=toScreen(w),n=Math.hypot(a-x,c-y);if(n<d){d=n;best=name;}}
+ return best||tapLine(x,y);}
+let downAt=null;
+const HINT=$('#hint').textContent;
+new MutationObserver(()=>$('#hint').textContent=$('#home').hidden?'Ziehen zum Drehen':HINT).observe($('#home'),{attributes:true,attributeFilter:['hidden']});
+cv.addEventListener('pointerdown',e=>downAt=[e.clientX,e.clientY]);
+cv.addEventListener('pointerup',e=>{const s=downAt;downAt=null;if(M||!s||Math.hypot(e.clientX-s[0],e.clientY-s[1])>8)return;const name=hit(e);if(!name)return;
+ const i=PH.findIndex(p=>p[3]===name);face(i);setTimeout(()=>{if(!M)open(name);},reduced?0:450);});
+cv.addEventListener('pointermove',e=>{cv.style.cursor=!M&&!downAt&&hit(e)?'pointer':'';});
 cv.addEventListener('wheel',e=>{if(M){e.preventDefault();follow=false;O.d=clamp(O.d*(1+e.deltaY*.001),8,42);}},{passive:false});
 
 let sim=0;
