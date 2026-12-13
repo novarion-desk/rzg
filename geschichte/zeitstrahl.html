@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vom Industriezeitalter zum Ersten Weltkrieg</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--ink:#050608;--sea:#111d27;--bone:#efe5d0;--dim:#b9ae99;--brass:#d2a55a;--display:"Libre Caslon Text",Palatino,Georgia,serif;--sans:"Instrument Sans",Helvetica,Arial,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--bone);font:16px/1.55 var(--sans)}
+main{max-width:1100px;margin:0 auto;padding:28px 18px 80px}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.12;text-wrap:balance}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.kicker{font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--brass);margin:0 0 8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div style="padding:8px 8px 0;text-align:center"><a href="../" aria-label="Zur Übersicht RZG" style="display:inline-block;font:600 12px/1 Helvetica,Arial,sans-serif;letter-spacing:.14em;color:#d2a55a;background:rgba(5,6,8,.82);border:1px solid rgba(210,165,90,.5);padding:8px 12px;text-decoration:none">← RZG</a></div>
+<main>
+<style>
+header h1{font-size:clamp(2rem,6vw,4rem);margin:0 0 .4em;max-width:14em}
+.lead{font-size:clamp(1.05rem,2vw,1.3rem);max-width:36em;border-left:2px solid var(--brass);padding-left:14px;margin:0 0 30px}
+</style>
+<header>
+  <p class="kicker">Zeitstrahl 1760 bis 1914</p>
+  <h1>Vom Industriezeitalter zum Ersten Weltkrieg</h1>
+  <p class="lead">Warum kam es 1914 zum Ersten Weltkrieg, und welche langfristigen Entwicklungen führten Europa in diese Katastrophe?</p>
+</header>
+
+<style>
+#zoom{display:flex;gap:8px;margin-bottom:12px}
+#zoom button{border:1px solid rgba(239,229,208,.25);padding:8px 14px;font-size:.8rem;min-height:40px}
+#zoom button[aria-pressed=true]{border-color:var(--brass);color:var(--brass)}
+#chart{position:relative;background:var(--sea);padding:34px 14px 10px}
+#axis{position:absolute;left:14px;right:14px;top:0;bottom:0;pointer-events:none}
+#axis span{position:absolute;top:8px;transform:translateX(-50%);font-size:.68rem;color:var(--dim);transition:left .8s,opacity .5s}
+#axis i{position:absolute;top:28px;bottom:0;width:1px;background:rgba(239,229,208,.1);transition:left .8s,opacity .5s}
+.row{position:relative;display:block;width:100%;height:52px;text-align:left}
+.row .name{position:absolute;top:4px;left:0;right:0;font-size:.82rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s}
+.row .name b{color:var(--c);margin-right:8px}
+.row .yr{color:var(--dim);font-weight:400;margin-left:8px;font-size:.74rem}
+.bar{position:absolute;top:28px;height:14px;min-width:10px;background:var(--c);border-radius:2px;transform-origin:left;transition:left .8s,width .8s,height .3s,top .3s;animation:grow 1.1s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--n)*.18s)}
+.bar.open{-webkit-mask:linear-gradient(to right,#000 75%,transparent);mask:linear-gradient(to right,#000 75%,transparent)}
+.row:hover .bar{top:26px;height:18px}
+.row.cur{background:linear-gradient(to right,transparent,rgba(239,229,208,.07),transparent)}
+.row.cur .name{color:var(--brass)}
+.row.cur .bar{top:25px;height:20px;box-shadow:0 0 16px var(--c)}
+@keyframes grow{from{transform:scaleX(0)}}
+</style>
+<div id="zoom" role="group" aria-label="Zeitraum"><button type="button" data-a="1760" aria-pressed="true">1760 bis 1914</button><button type="button" data-a="1865" aria-pressed="false">Vergrössern: ab 1865</button></div>
+<div id="chart"><div id="axis"></div><div id="rows"></div></div>
+
+<style>
+#panel{margin-top:28px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;scroll-margin-top:12px}
+@media (max-width:760px){#panel{grid-template-columns:1fr}}
+#art{background:var(--sea);border-top:3px solid var(--c);align-self:start}
+#art svg{display:block;width:100%;height:auto}
+#panel.in>*{animation:in .6s ease both}@keyframes in{from{opacity:0;transform:translateY(12px)}}
+#panel h2{font-size:clamp(1.6rem,3.6vw,2.4rem);margin:0 0 14px}
+#dates{list-style:none;margin:18px 0;padding:0;border-left:2px solid var(--c)}
+#dates li{display:flex;gap:14px;padding:4px 0 4px 16px;position:relative}
+#dates li::before{content:"";position:absolute;left:-6px;top:.75em;width:10px;height:10px;border-radius:50%;background:var(--c)}
+#dates b{min-width:6.4em;font-variant-numeric:tabular-nums}
+.q{font-family:var(--display);font-size:1.15rem;border:1px solid var(--c);padding:14px 16px}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.pager button{border:1px solid var(--brass);padding:0 18px;min-height:46px;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase}
+.pager button:disabled{opacity:.25;cursor:default}
+.term{border-bottom:1px dashed var(--brass);color:inherit;text-align:left}
+#pop{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);width:min(520px,calc(100% - 28px));background:var(--bone);color:#1a130c;padding:16px 52px 16px 18px;box-shadow:0 8px 40px #000;z-index:5}
+#pop[hidden]{display:none}
+#pop button{position:absolute;right:6px;top:6px;width:42px;height:42px;font-size:1.4rem}
+</style>
+<section id="panel" aria-live="polite">
+  <div id="art"></div>
+  <div>
+    <p class="kicker" id="when"></p>
+    <h2 id="title"></h2>
+    <ul id="points"></ul>
+    <ul id="dates"></ul>
+    <p class="q" id="quest"></p>
+    <div class="pager"><button type="button" id="prev">Zurück</button><button type="button" id="next">Weiter</button></div>
+  </div>
+</section>
+<div id="pop" role="dialog" hidden><strong id="popT"></strong><br><span id="popD"></span><button type="button" aria-label="Schliessen">×</button></div>
+
+<style>
+section.end{margin-top:56px}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+dl div{background:var(--sea);padding:14px 16px}
+dt{font-weight:600;color:var(--brass)}dd{margin:4px 0 0}
+</style>
+<section class="end"><h2>Zurück zur Leitfrage</h2>
+<p class="q" style="--c:var(--brass)">Welche Ursachen wirkten langfristig, was war der Auslöser?</p></section>
+<section class="end"><h2>Glossar</h2><dl id="gloss"></dl></section>
+</main>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const TERMS=[
+['Industrialisierung','Übergang von Handarbeit in Werkstätten zu maschineller Massenproduktion in Fabriken.',/Industrialisierung|Industriegesellschaft/],
+['Arbeitsteilung','Zerlegung der Arbeit in kleine, spezialisierte Schritte.',/Arbeitsteilung/],
+['Soziale Frage','Notlage der Arbeiterschaft (tiefe Löhne, lange Arbeitszeiten, schlechtes Wohnen).',/Soziale Frage/],
+['Nationalismus','Starkes Zusammengehörigkeitsgefühl durch Sprache, Kultur oder Geschichte, oft mit Wunsch nach eigenem Staat und Abgrenzung von anderen.',/Nationalstaat|Nation\b/],
+['Imperialismus','Streben von Grossmächten nach weltweitem Einfluss und Kolonien.',/Imperialismus/],
+['Kolonie','Abhängiges Gebiet, von einem «Mutterland» beherrscht und ausgebeutet.',/Kolonien|Kolonie/],
+['Bündnis','Vertrag zwischen Staaten, oft mit Beistand im Krieg.',/Bündnisse|Bündnis|Verträgen/],
+['Wettrüsten','Gegenseitiges Überbieten mit Waffen, Schiffen und Armeen.',/Wettrüsten/],
+['Schlieffen-Plan','Deutscher Plan für den Zweifrontenkrieg.',/Schlieffen-Plan/],
+['Blankoscheck','Uneingeschränkte Zusage von Unterstützung.',/«Blankoscheck»|Blankoscheck/]];
+
+/* ---------- Zeichnungen (selbst gezeichnet, SVG) ---------- */
+const B='#efe5d0', D='#6f6451', K='#050608';
+const spin=(x,y,dur,inner,rev)=>`<g transform="translate(${x} ${y})"><g>${inner}<animateTransform attributeName="transform" type="rotate" from="0" to="${rev?-360:360}" dur="${dur}s" repeatCount="indefinite"/></g></g>`;
+const wheel=(r,c)=>`<circle r="${r}" fill="none" stroke="${c}" stroke-width="7"/>`+[0,45,90,135].map(a=>`<path d="M${-r} 0H${r}" stroke="${c}" stroke-width="3" transform="rotate(${a})"/>`).join('')+`<circle r="7" fill="${c}"/>`;
+const gear=(r,n,c)=>Array.from({length:n},(_,i)=>`<rect x="-6" y="${-r-11}" width="12" height="15" fill="${c}" transform="rotate(${i*360/n})"/>`).join('')+`<circle r="${r}" fill="${c}"/><circle r="${r*.35}" fill="#111d27"/><circle cy="${-r*.65}" r="4" fill="#111d27"/>`;
+const puff=(x,y,d)=>`<circle cx="${x}" cy="${y}" r="8" fill="${D}" opacity="0"><animate attributeName="cy" values="${y};${y-55}" dur="3s" begin="${d}s" repeatCount="indefinite"/><animate attributeName="r" values="7;22" dur="3s" begin="${d}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.8;0" dur="3s" begin="${d}s" repeatCount="indefinite"/></circle>`;
+const slide=(dx,dy,dur,inner)=>`<g>${inner}<animateTransform attributeName="transform" type="translate" values="${dx} ${dy};0 0;0 0;${dx} ${dy}" keyTimes="0;.4;.85;1" dur="${dur}s" repeatCount="indefinite"/></g>`;
+const dot=(x,y,t,c)=>`<circle cx="${x}" cy="${y}" r="24" fill="${c}"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="600" fill="${B}">${t}</text>`;
+const ship=(x,y,s,d)=>`<g transform="translate(${x} ${y}) scale(${s})"><g><path d="M-70 0H75L58 24H-55Z" fill="${B}"/><rect x="-35" y="-18" width="62" height="18" fill="${B}"/><rect x="-18" y="-40" width="10" height="22" fill="${B}"/><rect x="4" y="-40" width="10" height="22" fill="${B}"/><path d="M-35 -12h-26M27 -12h28" stroke="${B}" stroke-width="5"/><animateTransform attributeName="transform" type="translate" values="0 0;0 5;0 0" dur="3s" begin="${d}s" repeatCount="indefinite"/></g></g>`;
+const ART=[
+/* 1 Dampfmaschine */ c=>`<rect x="30" y="230" width="340" height="8" fill="${D}"/><rect x="45" y="140" width="95" height="90" rx="30" fill="${D}"/><rect x="62" y="70" width="22" height="72" fill="${D}"/>${puff(73,62,0)}${puff(78,62,1)}${puff(70,62,2)}
+<rect x="165" y="165" width="70" height="42" fill="none" stroke="${B}" stroke-width="5"/><g><rect x="180" y="168" width="10" height="36" fill="${c}"/><path d="M188 186H255" stroke="${B}" stroke-width="6"/><animateTransform attributeName="transform" type="translate" values="0 0;30 0;0 0" dur="2s" repeatCount="indefinite"/></g>${spin(310,170,2,wheel(58,c))}`,
+/* 2 Puzzle zur Nation */ c=>[[110,60,-50,-35,c],[200,60,50,-35,B],[110,150,-50,35,B],[200,150,50,35,c]].map(([x,y,dx,dy,f])=>slide(dx,dy,6,`<rect x="${x}" y="${y}" width="88" height="88" fill="${f}" opacity=".9"/><circle cx="${x+44}" cy="${y+(y<100?88:0)}" r="13" fill="${f}"/>`)).join('')+`<text x="199" y="272" text-anchor="middle" font-size="17" fill="${B}">Aus vielen wird eines</text>`,
+/* 3 Aufteilung */ c=>`<path d="M135 45L190 32 235 42 250 70 290 75 318 108 292 132 270 170 262 215 232 255 210 252 196 200 172 165 178 135 135 140 92 120 84 92 105 65Z" fill="${D}" stroke="${B}" stroke-width="3"/>
+<path d="M175 37L182 135M235 42L215 130 270 170M92 112L182 108 318 108M178 165L215 130M197 205H263" fill="none" stroke="${c}" stroke-width="4" stroke-dasharray="520"><animate attributeName="stroke-dashoffset" values="520;0;0;520" keyTimes="0;.5;.9;1" dur="7s" repeatCount="indefinite"/></path>`+[[140,90],[230,88],[215,165],[125,128]].map(([x,y],i)=>`<g opacity="0"><path d="M${x} ${y}v-34l24 8-24 9" stroke="${B}" stroke-width="3" fill="${c}"/><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;${.3+i*.1};${.34+i*.1};.9;1" dur="7s" repeatCount="indefinite"/></g>`).join(''),
+/* 4 Zwei Blöcke */ c=>`<g stroke-width="5" fill="none" stroke-dasharray="400"><path d="M70 75L140 150 70 225Z" stroke="${c}"/><path d="M330 75L260 150" stroke="${B}"/><path d="M260 150L330 225 330 75" stroke="${B}" style="stroke-dasharray:10 8"/><animate attributeName="stroke-dashoffset" values="400;0;0;400" keyTimes="0;.4;.9;1" dur="6s" repeatCount="indefinite"/></g>`+dot(70,75,'DE','#9e422d')+dot(140,150,'ÖU','#9e422d')+dot(70,225,'IT','#9e422d')+dot(330,75,'FR','#345c8e')+dot(260,150,'RU','#345c8e')+dot(330,225,'GB','#345c8e')+`<path d="M200 60V240" stroke="${D}" stroke-width="3" stroke-dasharray="8 8"/>`,
+/* 5 Flotten und Plan */ c=>`<g stroke="${D}" stroke-width="3">${ship(105,110,.75,0)}${ship(290,110,.75,1)}${ship(105,185,1,.5)}${ship(295,185,1,1.5)}</g><path d="M0 215q50 -12 100 0t100 0 100 0 100 0" fill="none" stroke="${c}" stroke-width="4"/><path d="M200 262Q110 235 60 262" fill="none" stroke="${c}" stroke-width="7" stroke-dasharray="170"><animate attributeName="stroke-dashoffset" values="170;0;0" keyTimes="0;.4;1" dur="6s" repeatCount="indefinite"/></path><path d="M200 262Q290 235 340 262" fill="none" stroke="${B}" stroke-width="7" stroke-dasharray="170"><animate attributeName="stroke-dashoffset" values="170;170;0;0" keyTimes="0;.4;.75;1" dur="6s" repeatCount="indefinite"/></path><text x="55" y="290" font-size="14" fill="${B}">1. Frankreich</text><text x="345" y="290" text-anchor="end" font-size="14" fill="${B}">2. Russland</text>`,
+/* 6 Pulverfass */ c=>`<path d="M140 100q-30 75 0 150h120q30 -75 0 -150Z" fill="${c}"/><path d="M134 130H266M127 175H273M134 220H266" stroke="${K}" stroke-width="9"/><ellipse cx="200" cy="100" rx="60" ry="14" fill="${D}"/><text x="200" y="205" text-anchor="middle" font-family="Georgia,serif" font-size="28" fill="${B}">Balkan</text>
+<path id="f" d="M200 100C200 40 290 90 300 45S360 40 365 75" fill="none" stroke="${B}" stroke-width="4" stroke-dasharray="6 4"/><g><circle r="7" fill="#ffd27a"/><path d="M-16 0H16M0 -16V16M-11 -11L11 11M-11 11L11 -11" stroke="#ffd27a" stroke-width="2"><animate attributeName="opacity" values="1;.2;1" dur=".35s" repeatCount="indefinite"/></path><animateMotion dur="7s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#f"/></animateMotion></g>`,
+/* 7 Zahnräder */ c=>spin(140,120,8,gear(52,12,c))+spin(242,160,8,gear(42,10,B),1)+spin(172,226,6,gear(34,8,D),1)+`<text x="140" y="44" text-anchor="middle" font-size="15" fill="${B}">Bündnisse</text><text x="300" y="232" text-anchor="middle" font-size="15" fill="${B}">Mobil-</text><text x="300" y="250" text-anchor="middle" font-size="15" fill="${B}">machungen</text>`];
+
+const S=[
+{n:'Industrialisierung',c:'#c8862e',a:1760,e:1914,open:1,when:'ab ca. 1760',alt:'Dampfmaschine mit drehendem Schwungrad',
+p:['Die Dampfmaschine macht die Produktion schneller und unabhängig von Wasserkraft. Aus der Agrar- wird die Industriegesellschaft.','Arbeitsteilung (Adam Smith) steigert die Produktion. Auch in der Schweiz entstehen wichtige Industrien.','Folgen: Bevölkerungswachstum, harte Arbeit, Frauen- und Kinderarbeit, «Soziale Frage».','Arbeitende organisieren sich, erste Sozialgesetze. Karl Marx kritisiert die Klassengegensätze.'],
+d:[['1769','Patent von James Watt'],['1848','Kommunistisches Manifest'],['1877','Schweizer Fabrikgesetz']],q:'Wie veränderten Maschinen und Fabriken den Alltag, und wie reagierte die Gesellschaft auf die neue Not?'},
+{n:'Nationalismus und Nationalstaaten',c:'#8a9a48',a:1814,e:1871,when:'1814 bis 1871',alt:'Vier Puzzleteile fügen sich zusammen',
+p:['Nach Napoleon ordnen die Grossmächte Europa am Wiener Kongress neu.','Viele Völker wollen einen eigenen Nationalstaat.','Die Revolutionen von 1848/49 scheitern zunächst.','Bismarck einigt Deutschland durch drei Kriege («Eisen und Blut»).'],
+d:[['1814/15','Wiener Kongress'],['1848/49','Revolutionen'],['1864, 1866, 1870/71','Einigungskriege'],['1871','Deutsches Kaiserreich']],q:'Was verbindet Menschen zu einer Nation, und wie entstand aus vielen Staaten das Deutsche Reich?'},
+{n:'Imperialismus und Kolonialismus',c:'#b5563a',a:1870,e:1914,when:'ca. 1870 bis 1914',alt:'Umriss Afrikas wird von Linien geteilt',
+p:['Die Grossmächte wollen Rohstoffe, Absatzmärkte, Macht und Prestige («Platz an der Sonne»).','Sie teilen Afrika auf, ohne die Menschen dort zu fragen.','Eine rassistische «Rassenlehre» dient als Rechtfertigung.','Widerstand, z. B. der Herero, wird brutal niedergeschlagen. Sprachen und Grenzen wirken bis heute.'],
+d:[['1884/85','Berliner Kongokonferenz'],['1904–1908','Krieg und Völkermord an Herero und Nama']],q:'Warum teilten europäische Staaten fast die ganze Welt unter sich auf, und mit welchen Folgen?'},
+{n:'Bündnisse',c:'#4c7fc0',a:1879,e:1907,when:'1879 bis 1907',alt:'Zwei Blöcke aus je drei Staaten',
+p:['Bismarck sichert das Reich mit einem Netz von Verträgen. Nach seiner Entlassung zerfällt es teilweise.','Frankreich und Russland nähern sich an.','Zwei misstrauische Blöcke: Dreibund (Deutschland, Österreich-Ungarn, Italien) und Triple Entente (Frankreich, Russland, Grossbritannien).','Die Entente war lockerer: Grossbritannien musste nicht in den Krieg ziehen.','Bündnisse allein lösten keinen Krieg aus: Am Ende entschieden Menschen.'],
+d:[['1879','Zweibund'],['1882','Dreibund'],['1887','Rückversicherungsvertrag'],['1890','Entlassung Bismarcks'],['1892/94','Bündnis Frankreich–Russland'],['1904','Entente cordiale'],['1907','Vertrag von St. Petersburg']],q:'Wie konnten Schutzbündnisse dazu beitragen, dass ein lokaler Konflikt ganz Europa erfasste?'},
+{n:'Wettrüsten und Schlieffen-Plan',c:'#7f8c99',a:1898,e:1914,when:'1898 bis 1914',alt:'Kriegsschiffe und zwei Angriffspfeile',
+p:['Wilhelm II. baut eine grosse Flotte, Wettrüsten mit Grossbritannien.','Deutschland fürchtet einen Zweifrontenkrieg.','Schlieffen-Plan: zuerst Frankreich rasch besiegen, dann gegen Russland.','Viele Militärs halten einen grossen Krieg für unvermeidlich.'],
+d:[['1898','Erstes Flottengesetz'],['1905','Schlieffen-Plan'],['1906','Schlachtschiff Dreadnought']],q:'Weshalb rüsteten die Grossmächte auf, und welche Rolle spielte der Schlieffen-Plan?'},
+{n:'Balkan, das «Pulverfass Europas»',c:'#9a6ab0',a:1908,e:1913,when:'bis 1913',alt:'Pulverfass mit brennender Zündschnur',
+p:['Balkanvölker wollen Unabhängigkeit.','Österreich-Ungarn will seinen Einfluss sichern, Russland sucht Zugang zum Mittelmeer.'],
+d:[['1908','Annexion Bosniens'],['1912/13','Balkankriege']],q:'Warum galt der Balkan als Pulverfass?'},
+{n:'Julikrise 1914',c:'#d0392b',a:1914,e:1914,when:'28. Juni bis 4. August 1914',alt:'Ineinandergreifende Zahnräder',
+p:['Gavrilo Princip (Mlada Bosna) erschiesst den Thronfolger Franz Ferdinand und dessen Frau.','Deutschland gibt Österreich-Ungarn den «Blankoscheck».','Österreich-Ungarn stellt Serbien ein hartes Ultimatum.','Mobilmachungen und Bündnisse greifen wie Zahnräder ineinander.','Aber: Am Ende entschieden Menschen.'],
+d:[['28.6.','Attentat'],['5./6.7.','Blankoscheck'],['23.7.','Ultimatum'],['28.7.','Kriegserklärung an Serbien'],['1.8.','Deutschland erklärt Russland den Krieg'],['3.8.','Deutschland erklärt Frankreich den Krieg'],['4.8.','Grossbritannien tritt ein']],q:'Wie konnte ein Attentat innerhalb von fünf Wochen einen Weltkrieg auslösen?'}];
+
+/* ---------- Zeitachse ---------- */
+let from=1760, cur=0; const END=1915;
+const pos=y=>Math.max(0,(y-from)/(END-from))*100;
+S.forEach((s,i)=>{const b=document.createElement('button'); b.type='button'; b.className='row'; b.style.setProperty('--c',s.c); b.style.setProperty('--n',i);
+  b.innerHTML=`<span class="name"><b>${i+1}</b>${s.n}<span class="yr">${s.when}</span></span><span class="bar${s.open?' open':''}"></span>`;
+  b.onclick=()=>show(i,true); $('#rows').appendChild(b);});
+const YEARS=[1760,1780,1800,1820,1840,1860,1870,1880,1890,1900,1914];
+YEARS.forEach(y=>$('#axis').insertAdjacentHTML('beforeend',`<i data-y="${y}"></i><span data-y="${y}">${y}</span>`));
+function layout(){
+  const narrow=innerWidth<600;
+  document.querySelectorAll('.row .bar').forEach((e,i)=>{const s=S[i], a=pos(s.a), w=pos(Math.min(END,s.e+1))-a; e.style.left=`min(${a}%, calc(100% - 10px))`; e.style.width=w+'%';});
+  document.querySelectorAll('#axis [data-y]').forEach(e=>{const y=+e.dataset.y; e.style.left=pos(y)+'%';
+    const wide=from<1800; const show=y>=from&&(wide?[1760,1800,1840,1880,1914].includes(y)||(!narrow&&[1780,1820,1860,1900].includes(y)):[1870,1880,1890,1900,1914].includes(y)); e.style.opacity=show?1:0;});
+}
+document.querySelectorAll('#zoom button').forEach(b=>b.onclick=()=>{from=+b.dataset.a; document.querySelectorAll('#zoom button').forEach(x=>x.setAttribute('aria-pressed',x===b)); layout();});
+addEventListener('resize',layout);
+
+/* ---------- Detail und Begriffe ---------- */
+function mark(text){
+  const used=[];
+  TERMS.forEach((t,i)=>{const m=text.match(t[2]); if(m) used.push([m.index,m[0].length,i]);});
+  used.sort((a,b)=>a[0]-b[0]); let out='',at=0;
+  for(const [p,l,i] of used){ if(p<at) continue; out+=text.slice(at,p)+`<button type="button" class="term" data-t="${i}">${text.slice(p,p+l)}</button>`; at=p+l; }
+  return out+text.slice(at);
+}
+function show(i,jump){
+  cur=i; const s=S[i];
+  [...$('#rows').children].forEach((e,k)=>{e.classList.toggle('cur',k===i); e.setAttribute('aria-current',k===i);});
+  $('#panel').style.setProperty('--c',s.c);
+  $('#art').innerHTML=`<svg viewBox="0 0 400 300" role="img" aria-label="${s.alt}">${ART[i](s.c)}</svg>`;
+  $('#when').textContent=`Station ${i+1} · ${s.when}`; $('#title').innerHTML=mark(s.n);
+  $('#points').innerHTML=s.p.map(p=>`<li>${mark(p)}</li>`).join('');
+  $('#dates').innerHTML=s.d.map(d=>`<li><b>${d[0]}</b><span>${mark(d[1])}</span></li>`).join('');
+  $('#quest').textContent=s.q; $('#prev').disabled=i===0; $('#next').disabled=i===S.length-1;
+  $('#pop').hidden=true;
+  const pn=$('#panel'); pn.classList.remove('in'); void pn.offsetWidth; pn.classList.add('in');
+  if(jump) pn.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
+}
+$('#prev').onclick=()=>show(cur-1,true); $('#next').onclick=()=>show(cur+1,true);
+addEventListener('keydown',e=>{if(e.key==='Escape') $('#pop').hidden=true; if(e.key==='ArrowRight'&&cur<6) show(cur+1); if(e.key==='ArrowLeft'&&cur>0) show(cur-1);});
+document.addEventListener('click',e=>{const t=e.target.closest('.term'); if(t){const x=TERMS[t.dataset.t]; $('#popT').textContent=x[0]; $('#popD').textContent=x[1]; $('#pop').hidden=false;}});
+$('#pop button').onclick=()=>$('#pop').hidden=true;
+$('#gloss').innerHTML=TERMS.map(t=>`<div><dt>${t[0]}</dt><dd>${t[1]}</dd></div>`).join('');
+layout(); show(0);
+</script>
+</body>
+</html>
