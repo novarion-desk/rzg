@@ -23,6 +23,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--brass);outline-
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <style>body:has(#title:not([hidden])) #cap{visibility:hidden}</style>
+<style>.sol{margin:8px 0 0}.sol summary{display:inline-block;list-style:none;cursor:pointer;border:1px solid #d9a752;border-radius:10px;padding:9px 14px;color:#d9a752;font:600 .9rem/1.2 "Instrument Sans",Helvetica,Arial,sans-serif}.sol summary::-webkit-details-marker{display:none}.sol[open] summary{background:#d9a752;color:#050608}.sol p{margin:8px 0 0}</style>
 </head>
 <body>
 <div id="rzgGate" style="position:fixed;inset:0;z-index:100;background:#050608;color:#efe5d0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;font:16px Helvetica,Arial,sans-serif"><p style="margin:0">Einen Moment …</p><a href="../" style="color:#d2a55a">← Zur Übersicht</a></div>
@@ -91,13 +92,16 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--brass);outline-
 #src{justify-content:flex-start;background:rgba(4,5,7,.97);overflow:auto;touch-action:pan-y;user-select:text;-webkit-user-select:text}
 #src li{max-width:48em;line-height:1.5;margin-bottom:.5em}
 #src a{color:var(--brass)}
-#srcbtn{margin-left:auto;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);height:44px}
+#fragenbtn{margin-left:auto;height:44px;padding:0 14px;border:1px solid #d9a752;color:#d9a752;background:none;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase}
+#ticks[hidden]{display:none}#next{flex:none}
+#srcbtn{margin-left:8px;font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);height:44px}
 </style>
 <div id="title" class="full">
   <h1>Der Weg in den Ersten Weltkrieg</h1>
   <p>Europa 1879 bis 1914: Bündnisse, Attentat und die Frage, ob die Steine von selbst fielen. Ein kurzer interaktiver Film mit Ton.</p>
   <button id="begin" class="btn" type="button">Beginnen</button>
 </div>
+<div id="fragen" class="full" hidden style="justify-content:flex-start;overflow:auto;background:rgba(5,6,8,.96);z-index:30;padding-top:calc(env(safe-area-inset-top,0px) + 64px)"><h2>Fragen</h2><ol style="max-width:40em;padding-left:1.3em"><li><p>Welche zwei Gruppen standen sich 1914 gegenüber?</p><details class="sol"><summary>Lösung zeigen</summary><p>Dreibund (Deutschland, Österreich-Ungarn, Italien) und Triple Entente (Frankreich, Russland, Grossbritannien).</p></details></li><li><p>Warum blieb Italien zunächst neutral?</p><details class="sol"><summary>Lösung zeigen</summary><p>Der Dreibund war ein Verteidigungsbündnis, und Österreich-Ungarn hatte selbst angegriffen.</p></details></li><li><p>Warum erklärte Grossbritannien den Krieg?</p><details class="sol"><summary>Lösung zeigen</summary><p>Deutschland marschierte ins neutrale Belgien ein. Grossbritannien hatte diese Neutralität 1839 mit garantiert. (Daneben spielten eigene Machtinteressen eine Rolle.)</p></details></li><li><p>Waren es die Bündnisse oder die Entscheidungen von Menschen?</p><details class="sol"><summary>Lösung zeigen</summary><p>Keine einzige richtige Antwort. Gut begründet mit zwei Daten, z. B. 28.7. Kriegserklärung an Serbien, 30.7. russische Generalmobilmachung.</p></details></li></ol><button id="fragenZu" class="btn" type="button">Schliessen</button></div>
 <div id="src" class="full" hidden>
   <h2>Quellen</h2>
   <ul>
@@ -263,10 +267,13 @@ function go(i){
   $('#back').disabled=i===0; $('#next').textContent=b.end?'Nochmals':'Weiter';
   [...$('#ticks').children].forEach((e,s)=>{e.className=s<b.s?'done':s===b.s?'cur':'';});
   let sb=$('#srcbtn'); sb.hidden=!b.end;
+  const fq=$('#fragenbtn'); if(fq) fq.hidden=!b.end; $('#ticks').hidden=!!b.end;
   if(started){ if(b.stones>prev.stones) hit(150,.5,.7,'triangle'); else hit(520,.18,.12); }
 }
 const sb=document.createElement('button'); sb.id='srcbtn'; sb.type='button'; sb.textContent='Quellen'; sb.hidden=true; $('#nav').appendChild(sb);
-sb.onclick=()=>$('#src').hidden=false; $('#close').onclick=()=>$('#src').hidden=true;
+sb.onclick=()=>$('#src').hidden=false;
+const fb=document.createElement('button'); fb.id='fragenbtn'; fb.type='button'; fb.textContent='Fragen'; fb.hidden=true; $('#nav').appendChild(fb);
+fb.onclick=()=>$('#fragen').hidden=false; $('#fragenZu').onclick=()=>$('#fragen').hidden=true; $('#close').onclick=()=>$('#src').hidden=true;
 const next=()=>go(B[idx].end?0:idx+1);
 $('#next').onclick=next; $('#back').onclick=()=>go(idx-1);
 $('#slider').oninput=e=>go(firstOf(5)+ +e.target.value);
